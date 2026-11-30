@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Zadanie – Archipelag po powodzi</title>
+  <style>
+    html { background: #fff; }
+    body {
+      margin: 10px 13px 45px;
+      background: #fff;
+      color: #080808;
+      font: 12px/1.36 Arial, Helvetica, sans-serif;
+    }
+    h1 { font-size: 21px; line-height: 1.2; margin: 4px 0 12px; font-weight: 700; }
+    h2 { font-size: 16px; line-height: 1.2; margin: 14px 0 8px; font-weight: 700; }
+    p { margin: 6px 0 9px; }
+    ul, ol { margin: 5px 0 10px; padding-left: 32px; }
+    li { margin: 1px 0; }
+    a { color: #0000ee; text-decoration: none; }
+    a:hover, a:focus { text-decoration: underline; }
+    .small-links { font-size: 11px; line-height: 1.25; margin-bottom: 3px; }
+    .small-links a { display: inline-block; margin-right: 14px; }
+    .language-note { margin: 11px 0 12px; }
+    .limits { margin-top: 4px; }
+    pre {
+      display: block;
+      box-sizing: border-box;
+      width: 100%;
+      border-top: 1px solid #999;
+      border-bottom: 1px solid #999;
+      margin: 6px 0 11px;
+      padding: 3px 1px 4px;
+      background: #fff;
+      color: #111;
+      font: 11px/1.15 "Courier New", Courier, monospace;
+      white-space: pre;
+      overflow-x: auto;
+      border-radius: 0;
+    }
+    code { font: 11px "Courier New", Courier, monospace; }
+    .example-label { margin: 12px 0 5px; }
+    .description { margin: 7px 0 10px; }
+    .footer { margin: 21px 0 0; font-size: 11px; color: #555; }
+    @media (min-width: 1100px) { body { font-size: 12px; } }
+    @media (max-width: 620px) {
+      body { margin: 9px 10px 25px; font-size: 12px; }
+      h1 { font-size: 20px; }
+      pre { font-size: 11px; }
+    }
+    @media print {
+      body { margin: 8mm; }
+      .small-links { display: none; }
+      h2, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="small-links" aria-label="Nawigacja zadania">
+    <a href="#zadanie">Treść zadania</a>
+    <a href="#przyklad">Przykładowe wejście</a>
+  </nav>
+
+  <h1>Zadanie – Archipelag po powodzi</h1>
+  <p class="language-note">Zadanie to można wykonać jedynie w języku C++.</p>
+
+  <h2 id="zadanie">Zadanie</h2>
+  <p>Przez setki lat mieszkańcy <strong>Archipelagu Siedmiu Latarni</strong> żyli na rozległym lądzie, którego doliny, wzgórza i górskie szczyty tworzyły niezwykły krajobraz. Nikt nie przypuszczał, że pewnego dnia spokojne morze zacznie odbierać im kolejne fragmenty ziemi.</p>
+  <p>Wszystko zmieniło się podczas <strong>Wielkiego Przypływu</strong>. Po wielu dniach gwałtownych burz poziom morza zaczął się podnosić. Najpierw zniknęły nadmorskie drogi, później zalane zostały doliny, a ostatecznie dawny jednolity ląd rozpadł się na mniejsze wyspy.</p>
+  <p>Kiedy sztorm dobiegł końca, Królewska Służba Kartograficzna otrzymała zadanie odtworzenia historii katastrofy. Na szczęście zachowała się szczegółowa mapa wysokości terenu.</p>
+  <p>Archipelag przedstawiono jako prostokątną mapę o <strong>n</strong> wierszach i <strong>m</strong> kolumnach. Każde pole mapy ma określoną wysokość nad umownym poziomem morza. Przy poziomie morza <strong>H</strong> pole pozostaje suche, jeśli jego wysokość jest <strong>ściśle większa niż H</strong>. W przeciwnym przypadku znajduje się pod wodą.</p>
+  <p>Dwa suche pola należą do tej samej wyspy, jeśli można przejść między nimi wyłącznie po suchych polach, wykonując ruchy w górę, w dół, w lewo lub w prawo. <strong>Pola stykające się jedynie rogami nie są połączone.</strong></p>
+  <p>Na każdym suchym polu działa jedna stacja badawcza. Dwie różne stacje mogą wymieniać wiadomości drogą lądową wtedy i tylko wtedy, gdy znajdują się na tej samej wyspie.</p>
+  <p>Kartografowie odnaleźli <strong>q</strong> historycznych zapisów poziomu morza. Zapisy te nie muszą być ułożone chronologicznie. Dla każdego podanego poziomu morza należy wyznaczyć:</p>
+  <ul>
+    <li>liczbę wysp, czyli oddzielnych obszarów suchego lądu;</li>
+    <li>liczbę pól należących do największej wyspy;</li>
+    <li>liczbę par dwóch <strong>różnych</strong> stacji, które mogą się ze sobą komunikować drogą lądową (kolejność stacji w parze nie ma znaczenia).</li>
+  </ul>
+  <p>Każdy odczyt poziomu morza traktujemy niezależnie. Wysokości pól na mapie nie zmieniają się.</p>
+
+  <h2>Opis wejścia</h2>
+  <p>Program ma wczytywać dane ze standardowego wejścia.</p>
+  <ul>
+    <li>W pierwszym wierszu znajdują się trzy liczby całkowite <strong>n, m, q</strong>, oznaczające odpowiednio liczbę wierszy mapy, liczbę kolumn oraz liczbę odczytów poziomu morza.</li>
+    <li>W kolejnych <strong>n</strong> wierszach znajduje się po <strong>m</strong> liczb całkowitych <strong>h<sub>i,j</sub></strong>, oznaczających wysokości poszczególnych pól.</li>
+    <li>W następnych <strong>q</strong> wierszach znajduje się po jednej liczbie całkowitej <strong>H<sub>i</sub></strong>, oznaczającej poziom morza w danym odczycie.</li>
+  </ul>
+
+  <h2>Opis wyjścia</h2>
+  <p>Program ma wypisać rozwiązanie na standardowe wyjście. Należy wypisać dokładnie <strong>q</strong> wierszy, po jednym dla każdego odczytu poziomu morza.</p>
+  <p>W <strong>i</strong>-tym wierszu należy wypisać trzy liczby całkowite oddzielone pojedynczymi spacjami: <strong>liczbę wysp, wielkość największej wyspy oraz liczbę par stacji</strong> dla poziomu morza <strong>H<sub>i</sub></strong>.</p>
+  <p>Wyniki należy podać w kolejności odczytów na wejściu. Jeżeli cały archipelag jest zalany, należy wypisać <code>0 0 0</code>.</p>
+
+  <h2>Ograniczenia</h2>
+  <ul class="limits">
+    <li>1 &le; n, m &le; 1000 oraz n &middot; m &le; 200&nbsp;000.</li>
+    <li>1 &le; q &le; 200&nbsp;000.</li>
+    <li>0 &le; h<sub>i,j</sub> &le; 10<sup>9</sup> i 0 &le; H<sub>i</sub> &le; 10<sup>9</sup>.</li>
+    <li>Liczba połączonych par stacji może przekroczyć zakres 32-bitowej liczby całkowitej.</li>
+    <li>Program nie powinien wypisywać żadnych dodatkowych komunikatów ani opisów poza wymaganymi wynikami.</li>
+  </ul>
+
+  <h2>Dodatkowe ograniczenia i wymagania</h2>
+  <ul>
+    <li>Pierwsza linia kodu źródłowego MUSI w komentarzu w standardzie języka C++ (dwa znaki ukośnika) zawierać imię i nazwisko autora rozwiązania.</li>
+    <li>Program musi używać udostępnionego pliku nagłówkowego extra.h - kod znajduje sie poniżej. Program nie może włączać żadnego innego pliku nagłówkowego.</li>
+    <li>Próba obejścia powyższych wymagań skutkowac będzie wyzerowaniem punktów za to zadanie.</li>
+    <li>Program ma składać się z jednego pliku .cpp.</li>
+    <li>Plagiaty będą rozpatrywane na koniec semestru.</li>
+  </ul>
+
+  <p>Kod pliku extra.h:</p>
+  <pre>#include &lt;iostream&gt;
+#include &lt;cstdio&gt;
+#include &lt;vector&gt;
+#include &lt;algorithm&gt;</pre>
+
+  <h2 id="przyklad">Przykładowe wejście</h2>
+  <p class="example-label">Dla danych:</p>
+  <pre>3 4 5
+6 1 5 2
+5 4 1 6
+1 4 4 2
+5
+3
+1
+6
+4</pre>
+
+  <p class="example-label">Poprawnym wyjściem jest:</p>
+  <pre>2 1 0
+3 5 10
+1 9 36
+0 0 0
+3 2 1</pre>
+
+  <p class="description"><strong>Wyjaśnienie:</strong> Dla poziomu morza H = 3 pozostają trzy wyspy, składające się odpowiednio z 5, 1 i 1 pola. Największa wyspa zawiera pięć stacji, z których można wybrać 5 &middot; 4 / 2 = 10 różnych par. Pozostałe dwie wyspy mają po jednej stacji, więc nie tworzą żadnych par. Dlatego odpowiedź dla drugiego odczytu wynosi <strong>3 5 10</strong>.</p>
+
+  <p class="footer">Archipelag po powodzi – projekt z Algorytmów i Struktur Danych.</p>
+</body>
+</html>
